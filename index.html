@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>花语谷团餐餐标选择</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --brand-green: #2d6a4f;
+            --brand-green-light: #40916c;
+            --brand-gold: #c0852f;
+            --brand-orange: #e07a3d;
+            --brand-red: #c44536;
+            --bg-warm: #fef9f3;
+            --bg-cream: #fff8ec;
+            --bg-white: #ffffff;
+            --text-dark: #2d1b0e;
+            --text-mid: #6b4c3b;
+            --text-light: #8c6c5a;
+            --border-warm: #e8d5c0;
+            --shadow-sm: 0 2px 8px rgba(0,0,0,0.06);
+            --shadow-md: 0 6px 20px rgba(0,0,0,0.10);
+            --shadow-lg: 0 12px 32px rgba(0,0,0,0.12);
+            --shadow-gold: 0 4px 16px rgba(192, 133, 47, 0.25);
+            --radius-lg: 20px;
+            --radius-md: 14px;
+            --radius-sm: 10px;
+            --transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Noto Sans SC', sans-serif;
+            background: linear-gradient(170deg, #fdf6eb 0%, #fef9f3 30%, #fff8ec 60%, #fef5e7 100%);
+            background-attachment: fixed;
+            color: var(--text-dark);
+            line-height: 1.7;
+            min-height: 100vh;
+            padding: 0;
+        }
+
+        /* 顶部装饰背景 */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            height: 280px;
+            background:
+                radial-gradient(ellipse 80% 70% at 50% 30%, rgba(45,106,79,0.08) 0%, transparent 70%),
+                radial-gradient(ellipse 60% 50% at 20% 10%, rgba(192,133,47,0.06) 0%, transparent 60%),
+                radial-gradient(ellipse 60% 50% at 80% 10%, rgba(224,122,61,0.06) 0%, transparent 60%);
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .container {
+            max-width: 480px;
+            margin: 0 auto;
+            padding: 28px 16px 40px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Header */
+        .header {
+            text-align: center;
+            margin-bottom: 28px;
+            position: relative;
+        }
+
+        .header-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #2d6a4f, #40916c);
+            color: #fff;
+            font-size: 0.75rem;
+            font-weight: 600;
+            padding: 4px 16px;
+            border-radius: 20px;
+            letter-spacing: 2px;
+            margin-bottom: 16px;
+            box-shadow: 0 2px 8px rgba(45,106,79,0.3);
+        }
+
+        .logo-area {
+            position: relative;
+            display: inline-block;
+        }
+
+        .logo {
+            font-family: 'Noto Serif SC', serif;
+            font-size: clamp(2.4rem, 6vw, 3rem);
+            font-weight: 700;
+            background: linear-gradient(135deg, #2d6a4f 0%, #1b4332 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 4px;
+            letter-spacing: 3px;
+            position: relative;
+        }
+
+        .logo-dot {
+            display: inline-block;
+            width: 8px; height: 8px;
+            background: var(--brand-orange);
+            border-radius: 50%;
+            margin: 0 2px;
+            vertical-align: middle;
+            position: relative;
+            top: -8px;
+        }
+
+        .subtitle {
+            font-size: 0.95rem;
+            color: var(--text-mid);
+            font-weight: 500;
+            letter-spacing: 4px;
+        }
+
+        .header-divider {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .header-divider .line {
+            width: 40px;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--border-warm), transparent);
+        }
+
+        .header-divider .diamond {
+            width: 6px; height: 6px;
+            background: var(--brand-gold);
+            transform: rotate(45deg);
+            border-radius: 1px;
+        }
+
+        /* 餐标按钮区域 */
+        .meal-standards-wrap {
+            margin-bottom: 24px;
+        }
+
+        .meal-standards-label {
+            font-size: 0.8rem;
+            color: var(--text-light);
+            letter-spacing: 2px;
+            margin-bottom: 12px;
+            padding-left: 4px;
+        }
+
+        .meal-standards {
+            display: flex;
+            gap: 10px;
+            overflow-x: auto;
+            padding: 4px 4px 8px;
+            scrollbar-width: none;
+            scroll-behavior: smooth;
+        }
+
+        .meal-standards::-webkit-scrollbar { display: none; }
+
+        .standard-btn {
+            flex: 0 0 auto;
+            padding: 14px 22px;
+            background: var(--bg-white);
+            border: 2px solid var(--border-warm);
+            border-radius: var(--radius-md);
+            font-weight: 600;
+            font-size: 0.95rem;
+            color: var(--text-mid);
+            cursor: pointer;
+            transition: var(--transition);
+            white-space: nowrap;
+            box-shadow: var(--shadow-sm);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .standard-btn::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(45,106,79,0.06) 0%, rgba(192,133,47,0.04) 100%);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .standard-btn:hover::after { opacity: 1; }
+        .standard-btn:hover {
+            border-color: var(--brand-gold);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-gold);
+        }
+
+        .standard-btn.active {
+            background: linear-gradient(135deg, #2d6a4f, #1b4332);
+            border-color: transparent;
+            color: #fff;
+            box-shadow: 0 6px 20px rgba(45,106,79,0.4);
+            transform: translateY(-2px);
+        }
+
+        .standard-btn.active::after {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: linear-gradient(180deg, rgba(255,255,255,0.15) 0%, transparent 50%);
+            border-radius: inherit;
+        }
+
+        /* 推荐标签 */
+        .standard-btn[data-standard="100"] {
+            position: relative;
+        }
+        .standard-btn[data-standard="100"]::before {
+            content: '荐';
+            position: absolute;
+            top: -10px;
+            right: -4px;
+            background: var(--brand-red);
+            color: #fff;
+            font-size: 0.65rem;
+            font-weight: 700;
+            width: 20px; height: 20px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 2;
+            box-shadow: 0 2px 6px rgba(196,69,54,0.4);
+        }
+
+        /* 套餐卡片 */
+        .meal-card {
+            background: var(--bg-white);
+            border-radius: var(--radius-lg);
+            padding: 28px 24px;
+            box-shadow: var(--shadow-lg);
+            margin-bottom: 20px;
+            position: relative;
+            overflow: hidden;
+            animation: cardIn 0.45s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .meal-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #2d6a4f, #40916c, #c0852f, #e07a3d);
+        }
+
+        @keyframes cardIn {
+            from { opacity: 0; transform: translateY(16px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* 价格展示 */
+        .price-display {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            margin-bottom: 24px;
+            padding-bottom: 20px;
+            border-bottom: 2px dashed var(--border-warm);
+        }
+
+        .price-left {
+            display: flex;
+            align-items: baseline;
+            gap: 2px;
+        }
+
+        .price-symbol {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--brand-green);
+            align-self: flex-start;
+            margin-top: 8px;
+        }
+
+        .price {
+            font-size: clamp(3rem, 7vw, 3.8rem);
+            font-weight: 800;
+            background: linear-gradient(135deg, #2d6a4f, #1b4332);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1;
+        }
+
+        .price-unit {
+            font-size: 1rem;
+            color: var(--text-mid);
+            font-weight: 500;
+        }
+
+        .meal-name-tag {
+            background: linear-gradient(135deg, #fff3e0, #ffe0b2);
+            color: var(--brand-gold);
+            font-weight: 700;
+            font-size: 0.9rem;
+            padding: 6px 16px;
+            border-radius: 20px;
+            letter-spacing: 2px;
+            box-shadow: 0 2px 8px rgba(192,133,47,0.15);
+        }
+
+        /* 菜品统计 */
+        .meal-stats {
+            display: flex;
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .stat-chip {
+            flex: 1;
+            text-align: center;
+            padding: 12px 8px;
+            border-radius: var(--radius-sm);
+            font-weight: 600;
+            font-size: 0.8rem;
+            letter-spacing: 1px;
+        }
+
+        .stat-chip.meat {
+            background: linear-gradient(135deg, #fce4e4, #f8d0d0);
+            color: #c44536;
+        }
+        .stat-chip.veg {
+            background: linear-gradient(135deg, #e8f5e9, #c8e6c9);
+            color: #2d6a4f;
+        }
+        .stat-chip.snack {
+            background: linear-gradient(135deg, #fff8e1, #ffecb3);
+            color: #c0852f;
+        }
+
+        .stat-num {
+            font-size: 1.5rem;
+            font-weight: 800;
+            line-height: 1;
+            display: block;
+            margin-bottom: 2px;
+        }
+
+        /* 分区标题 */
+        .section-block {
+            margin-bottom: 20px;
+        }
+
+        .section-title {
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 14px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-icon {
+            width: 32px; height: 32px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9rem;
+            flex-shrink: 0;
+        }
+
+        .section-icon.meat-icon {
+            background: linear-gradient(135deg, #fce4e4, #f8d0d0);
+        }
+        .section-icon.veg-icon {
+            background: linear-gradient(135deg, #e8f5e9, #c8e6c9);
+        }
+        .section-icon.snack-icon {
+            background: linear-gradient(135deg, #fff8e1, #ffecb3);
+        }
+
+        .section-count {
+            font-size: 0.75rem;
+            font-weight: 500;
+            color: var(--text-light);
+            margin-left: auto;
+        }
+
+        /* 菜品网格 */
+        .items-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .item-tag {
+            font-size: 0.875rem;
+            padding: 8px 14px;
+            border-radius: 20px;
+            font-weight: 500;
+            transition: var(--transition);
+            cursor: default;
+        }
+
+        .item-tag.meat-tag {
+            background: #fef5f5;
+            color: #a03a2a;
+            border: 1px solid #f5d5d5;
+        }
+        .item-tag.veg-tag {
+            background: #f4faf5;
+            color: #2d6a4f;
+            border: 1px solid #d5ead8;
+        }
+        .item-tag.snack-tag {
+            background: #fffcf5;
+            color: #8c6520;
+            border: 1px solid #f0e0b8;
+        }
+
+        .item-tag:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .item-tag.meat-tag:hover { background: #fce8e8; border-color: #e8b8b8; }
+        .item-tag.veg-tag:hover { background: #eaf7ed; border-color: #b8d8bf; }
+        .item-tag.snack-tag:hover { background: #fff8e8; border-color: #e0c888; }
+
+        /* 分隔装饰 */
+        .section-divider {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin: 24px 0;
+            opacity: 0.4;
+        }
+        .section-divider .dash {
+            flex: 1; height: 1px;
+            background: var(--border-warm);
+        }
+        .section-divider .dot {
+            width: 3px; height: 3px;
+            background: var(--brand-gold);
+            border-radius: 50%;
+        }
+
+        /* 底部备注 */
+        .notes {
+            background: linear-gradient(135deg, #fdf8f0, #fef9f3);
+            border: 1px solid var(--border-warm);
+            border-radius: var(--radius-md);
+            padding: 20px;
+            margin-top: 24px;
+        }
+
+        .notes-title {
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--brand-gold);
+            letter-spacing: 2px;
+            margin-bottom: 14px;
+            text-align: center;
+        }
+
+        .note-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            margin-bottom: 10px;
+            font-size: 0.85rem;
+            color: var(--text-mid);
+        }
+
+        .note-item:last-child { margin-bottom: 0; }
+
+        .note-bullet {
+            width: 6px; height: 6px;
+            background: var(--brand-gold);
+            border-radius: 50%;
+            margin-top: 7px;
+            flex-shrink: 0;
+        }
+
+        /* 底部联系信息 */
+        .footer {
+            text-align: center;
+            margin-top: 32px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border-warm);
+        }
+
+        .footer-brand {
+            font-family: 'Noto Serif SC', serif;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--brand-green);
+            letter-spacing: 2px;
+            margin-bottom: 4px;
+        }
+
+        .footer-desc {
+            font-size: 0.8rem;
+            color: var(--text-light);
+            letter-spacing: 1px;
+        }
+
+        @media (max-width: 380px) {
+            .price-display {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+            .meal-name-tag { align-self: flex-start; }
+            .meal-stats { gap: 8px; }
+            .stat-chip { padding: 10px 6px; font-size: 0.72rem; }
+            .stat-num { font-size: 1.2rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+
+        <header class="header">
+            <div class="header-badge">HUAYUGU · BARBECUE</div>
+            <div class="logo-area">
+                <h1 class="logo">花<span class="logo-dot"></span>语<span class="logo-dot"></span>谷</h1>
+            </div>
+            <p class="subtitle">团餐烧烤 · 餐标选择</p>
+            <div class="header-divider">
+                <span class="line"></span>
+                <span class="diamond"></span>
+                <span class="line"></span>
+            </div>
+        </header>
+
+        <div class="meal-standards-wrap">
+            <div class="meal-standards-label">— 选择餐标 —</div>
+            <div class="meal-standards">
+                <button class="standard-btn active" data-standard="60">¥60</button>
+                <button class="standard-btn" data-standard="80">¥80</button>
+                <button class="standard-btn" data-standard="100">¥100</button>
+                <button class="standard-btn" data-standard="120">¥120</button>
+                <button class="standard-btn" data-standard="150">¥150</button>
+            </div>
+        </div>
+
+        <div class="meal-card" id="meal-details"></div>
+
+        <div class="notes">
+            <div class="notes-title">📌 预订须知</div>
+            <div class="note-item">
+                <span class="note-bullet"></span>
+                <span>团队烧烤，<strong>5份起订</strong>自助烧烤</span>
+            </div>
+            <div class="note-item">
+                <span class="note-bullet"></span>
+                <span>饮料赠送：每 <strong>10人赠两瓶</strong></span>
+            </div>
+            <div class="note-item">
+                <span class="note-bullet"></span>
+                <span>每样菜品标准分量：<strong>2两</strong></span>
+            </div>
+        </div>
+
+        <footer class="footer">
+            <div class="footer-brand">花 语 谷</div>
+            <div class="footer-desc">预订热线：18077306333（微信同号）</div>
+        </footer>
+
+    </div>
+
+    <script>
+        const mealData = {
+            "60": {
+                name: "经济套餐",
+                meat: ["五花肉", "鸡中翅", "肥牛", "掌中宝", "烤香肠"],
+                vegetable: ["豆腐皮串", "小馒头", "生菜", "玉米串"],
+                snack: ["手拍黄瓜一份", "水果拼盘一份"]
+            },
+            "80": {
+                name: "标准套餐",
+                meat: ["五花肉", "鸡中翅", "肥牛", "鱿鱼", "掌中宝", "烤香肠"],
+                vegetable: ["豆腐皮串", "韭菜", "小馒头", "生菜", "玉米串"],
+                snack: ["手拍黄瓜一份", "水果拼盘一份"]
+            },
+            "100": {
+                name: "精选套餐",
+                meat: ["五花肉", "鸡中翅", "肥牛", "鱿鱼", "掌中宝", "烤香肠", "鸡爪串"],
+                vegetable: ["豆腐皮串", "韭菜", "小馒头", "生菜", "玉米串", "青椒"],
+                snack: ["手拍黄瓜", "水果盘", "炒面"]
+            },
+            "120": {
+                name: "豪华套餐",
+                meat: ["五花肉串", "鸡中翅串", "肥牛", "鱿鱼串", "掌中宝", "烤香肠", "鸡爪串", "海虾串"],
+                vegetable: ["豆腐皮串", "韭菜", "小馒头", "生菜", "玉米串", "青椒", "甜瓜串"],
+                snack: ["炒面", "手拍黄瓜", "水果盘"]
+            },
+            "150": {
+                name: "尊享套餐",
+                meat: ["五花肉串", "鸡中翅串", "肥牛", "鱿鱼串", "掌中宝", "烤香肠", "鸡爪串", "海虾串", "羊肉串"],
+                vegetable: ["豆腐皮串", "韭菜", "小馒头", "生菜", "玉米串", "青椒", "芋头串", "甜瓜串", "茄瓜"],
+                snack: ["炒面", "手拍黄瓜", "水果盘"]
+            }
+        };
+
+        function tagList(items, cssClass) {
+            return items.map(item => `<span class="item-tag ${cssClass}">${item}</span>`).join('');
+        }
+
+        function renderMealDetails(standard) {
+            const data = mealData[standard];
+            const container = document.getElementById('meal-details');
+
+            container.innerHTML = `
+                <div class="price-display">
+                    <div class="price-left">
+                        <span class="price-symbol">¥</span>
+                        <span class="price">${standard}</span>
+                        <span class="price-unit">/人</span>
+                    </div>
+                    <div class="meal-name-tag">${data.name}</div>
+                </div>
+
+                <div class="meal-stats">
+                    <div class="stat-chip meat">
+                        <span class="stat-num">${data.meat.length}</span>
+                        荤串
+                    </div>
+                    <div class="stat-chip veg">
+                        <span class="stat-num">${data.vegetable.length}</span>
+                        素串
+                    </div>
+                    <div class="stat-chip snack">
+                        <span class="stat-num">${data.snack.length}</span>
+                        小吃/主食
+                    </div>
+                </div>
+
+                <div class="section-block">
+                    <div class="section-title">
+                        <span class="section-icon meat-icon">🥩</span>
+                        荤串类
+                        <span class="section-count">共${data.meat.length}种</span>
+                    </div>
+                    <div class="items-list">
+                        ${tagList(data.meat, 'meat-tag')}
+                    </div>
+                </div>
+
+                <div class="section-divider">
+                    <span class="dash"></span><span class="dot"></span><span class="dash"></span>
+                </div>
+
+                <div class="section-block">
+                    <div class="section-title">
+                        <span class="section-icon veg-icon">🥬</span>
+                        素串类
+                        <span class="section-count">共${data.vegetable.length}种</span>
+                    </div>
+                    <div class="items-list">
+                        ${tagList(data.vegetable, 'veg-tag')}
+                    </div>
+                </div>
+
+                <div class="section-divider">
+                    <span class="dash"></span><span class="dot"></span><span class="dash"></span>
+                </div>
+
+                <div class="section-block">
+                    <div class="section-title">
+                        <span class="section-icon snack-icon">🍜</span>
+                        小吃/主食
+                        <span class="section-count">共${data.snack.length}种</span>
+                    </div>
+                    <div class="items-list">
+                        ${tagList(data.snack, 'snack-tag')}
+                    </div>
+                </div>
+            `;
+        }
+
+        renderMealDetails('60');
+
+        document.querySelectorAll('.standard-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                document.querySelectorAll('.standard-btn').forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+                renderMealDetails(this.dataset.standard);
+            });
+        });
+
+        document.querySelectorAll('.standard-btn, .item-tag').forEach(el => {
+            el.addEventListener('touchstart', function() { this.style.transform = 'scale(0.96)'; });
+            el.addEventListener('touchend', function() { this.style.transform = ''; });
+        });
+    </script>
+</body>
+</html>
